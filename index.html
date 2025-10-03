@@ -166,18 +166,21 @@
             font-weight: 700;
         }
         
-        .copy-btn {
-            background: linear-gradient(135deg, #059669 0%, #047857 50%, #065f46 100%);
-            color: white;
+        .button-container {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        
+        .copy-btn, .leave-btn {
             font-family: 'Orbitron', monospace;
             font-weight: 700;
             font-size: 16px;
             border-radius: 12px;
-            width: 100%;
             height: 52px;
-            border: 2px solid #10b981;
+            border: none;
             cursor: pointer;
-            transition: all 0.3s ease;
+            transition: all 0.5s ease;
             position: relative;
             overflow: hidden;
             text-transform: uppercase;
@@ -187,6 +190,39 @@
             align-items: center;
             justify-content: center;
             gap: 8px;
+            color: white;
+            flex: 1;
+        }
+        
+        .copy-btn {
+            flex: 0;
+            width: 0;
+            min-width: 0;
+            opacity: 0;
+            margin-left: 0;
+            padding: 0;
+        }
+        
+        .copy-btn.show {
+            flex: 1;
+            width: auto;
+            opacity: 1;
+            margin-left: 12px;
+            padding: 0 20px;
+        }
+        
+        .leave-btn.hide {
+            flex: 0;
+            width: 0;
+            min-width: 0;
+            opacity: 0;
+            margin-right: 0;
+            padding: 0;
+        }
+        
+        .copy-btn {
+            background: linear-gradient(135deg, #059669 0%, #047857 50%, #065f46 100%);
+            border: 2px solid #10b981;
         }
         
         .copy-btn:hover {
@@ -196,13 +232,52 @@
             border-color: #34d399;
         }
         
-        .copy-btn:active {
-            transform: translateY(-1px);
-        }
-        
         .copy-btn.copied {
             background: linear-gradient(135deg, #1e40af 0%, #1d4ed8 50%, #2563eb 100%);
             border-color: #3b82f6;
+        }
+        
+        .leave-btn {
+            background: linear-gradient(135deg, #dc2626 0%, #b91c1c 50%, #991b1b 100%);
+            border: 2px solid #ef4444;
+        }
+        
+        .leave-btn:hover {
+            background: linear-gradient(135deg, #ef4444 0%, #dc2626 50%, #b91c1c 100%);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(220, 38, 38, 0.3);
+            border-color: #f87171;
+        }
+        
+        .copy-btn:active, .leave-btn:active {
+            transform: translateY(-1px);
+        }
+        
+        .instructions-btn {
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #7c3aed 0%, #6d28d9 50%, #5b21b6 100%);
+            border: 2px solid #8b5cf6;
+            color: white;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+            flex-shrink: 0;
+        }
+        
+        .instructions-btn:hover {
+            background: linear-gradient(135deg, #8b5cf6 0%, #7c3aed 50%, #6d28d9 100%);
+            transform: translateY(-2px) scale(1.05);
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3);
+            border-color: #a78bfa;
+        }
+        
+        .instructions-btn:active {
+            transform: translateY(-1px) scale(1.02);
         }
         
         .empty-state {
@@ -277,6 +352,131 @@
             letter-spacing: 1px;
         }
         
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.7);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 1000;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s ease;
+        }
+        
+        .modal-overlay.show {
+            opacity: 1;
+            visibility: visible;
+        }
+        
+        .modal {
+            background: #2a2a2a;
+            border-radius: 16px;
+            padding: 24px;
+            max-width: 400px;
+            width: 90%;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+            border: 1px solid #444;
+            transform: scale(0.9);
+            transition: transform 0.3s ease;
+        }
+        
+        .modal-overlay.show .modal {
+            transform: scale(1);
+        }
+        
+        .instructions-modal {
+            max-width: 500px;
+        }
+        
+        .modal-title {
+            font-family: 'Orbitron', monospace;
+            font-size: 18px;
+            font-weight: 700;
+            color: #ff8c00;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+        
+        .instructions-content {
+            margin-bottom: 24px;
+        }
+        
+        .instruction-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 16px;
+            margin-bottom: 20px;
+            padding: 16px;
+            background: rgba(255, 255, 255, 0.03);
+            border-radius: 12px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        .instruction-icon {
+            font-size: 24px;
+            min-width: 32px;
+            text-align: center;
+        }
+        
+        .instruction-text {
+            color: #ccc;
+            line-height: 1.5;
+        }
+        
+        .instruction-text strong {
+            color: #fff;
+            display: block;
+            margin-bottom: 4px;
+        }
+        
+        .modal-buttons {
+            display: flex;
+            gap: 12px;
+        }
+        
+        .modal-btn {
+            flex: 1;
+            padding: 12px 20px;
+            border: none;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-family: 'Inter', sans-serif;
+        }
+        
+        .modal-btn-confirm {
+            background: #8b5cf6;
+            color: white;
+        }
+        
+        .modal-btn-confirm:hover {
+            background: #7c3aed;
+        }
+        
+        .modal-btn-cancel {
+            background: #374151;
+            color: white;
+        }
+        
+        .modal-btn-cancel:hover {
+            background: #4b5563;
+        }
+        
+        .modal-btn-danger {
+            background: #dc2626;
+            color: white;
+        }
+        
+        .modal-btn-danger:hover {
+            background: #b91c1c;
+        }
+        
         @media (max-width: 768px) {
             .players-grid {
                 grid-template-columns: 1fr;
@@ -286,6 +486,17 @@
             .gamer-card {
                 max-width: 400px;
                 padding: 20px;
+            }
+            
+            .button-container {
+                flex-direction: column;
+                gap: 12px;
+            }
+            
+            .instructions-btn {
+                width: 100%;
+                height: 48px;
+                border-radius: 12px;
             }
         }
     </style>
@@ -399,18 +610,120 @@
             </div>
         </div>
         
-        <!-- Copy Link Button -->
+        <!-- Action Buttons -->
         <div style="margin-top: 28px;">
-            <button class="copy-btn" onclick="copyLobbyLink()">
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
-                    <path d="M16 1H4c-1.1 0-2 .9-2 2v14h2V3h12V1zm3 4H8c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h11c1.1 0 2-.9 2-2V7c0-1.1-.9-2-2-2zm0 16H8V7h11v14z"/>
-                </svg>
-                <span id="copyText">Copiar Link</span>
-            </button>
+            <div class="button-container" id="buttonContainer">
+                <button class="leave-btn" onclick="leaveLobby()" id="leaveBtn">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M10.09 15.59L11.5 17l5-5-5-5-1.41 1.41L12.67 11H3v2h9.67l-2.58 2.59zM19 3H5c-1.11 0-2 .9-2 2v4h2V5h14v14H5v-4H3v4c0 1.1.89 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2z"/>
+                    </svg>
+                    <span>Sair</span>
+                </button>
+                <button class="copy-btn" onclick="copyLobbyLink()" id="copyBtn">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M16 1H4c-1.1 0-2 .9-2 2v14h2V3h12V1zm3 4H8c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h11c1.1 0 2-.9 2-2V7c0-1.1-.9-2-2-2zm0 16H8V7h11v14z"/>
+                    </svg>
+                    <span id="copyText">Copiar Link</span>
+                </button>
+                <button class="instructions-btn" onclick="showInstructions()">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 17h-2v-2h2v2zm2.07-7.75l-.9.92C13.45 12.9 13 13.5 13 15h-2v-.5c0-1.1.45-2.1 1.17-2.83l1.24-1.26c.37-.36.59-.86.59-1.41 0-1.1-.9-2-2-2s-2 .9-2 2H8c0-2.21 1.79-4 4-4s4 1.79 4 4c0 .88-.36 1.68-.93 2.25z"/>
+                    </svg>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal de Instruções -->
+    <div class="modal-overlay" id="instructionsModal">
+        <div class="modal instructions-modal">
+            <div class="modal-title">📋 Como Jogar</div>
+            <div class="instructions-content">
+                <div class="instruction-item">
+                    <div class="instruction-icon">🎮</div>
+                    <div class="instruction-text">
+                        <strong>Aguarde o Host</strong><br>
+                        O host iniciará a partida quando todos estiverem prontos
+                    </div>
+                </div>
+                <div class="instruction-item">
+                    <div class="instruction-icon">🔗</div>
+                    <div class="instruction-text">
+                        <strong>Convide Amigos</strong><br>
+                        Use o botão "Copiar Link" para convidar mais jogadores
+                    </div>
+                </div>
+                <div class="instruction-item">
+                    <div class="instruction-icon">⚡</div>
+                    <div class="instruction-text">
+                        <strong>Fique Online</strong><br>
+                        Mantenha a conexão ativa para não perder a partida
+                    </div>
+                </div>
+                <div class="instruction-item">
+                    <div class="instruction-icon">🏆</div>
+                    <div class="instruction-text">
+                        <strong>Divirta-se</strong><br>
+                        Boa sorte e que vença o melhor time!
+                    </div>
+                </div>
+            </div>
+            <div class="modal-buttons">
+                <button class="modal-btn modal-btn-confirm" onclick="hideInstructions()" style="width: 100%;">Entendi!</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal de Confirmação para Sair -->
+    <div class="modal-overlay" id="leaveModal">
+        <div class="modal">
+            <div class="modal-title">⚠️ Sair do Lobby</div>
+            <div style="margin-bottom: 24px;">
+                <p style="color: #ccc; line-height: 1.5; text-align: center;">
+                    Tem certeza que deseja sair do lobby?<br>
+                    <span style="color: #ff8c00; font-weight: 600;">Você perderá sua vaga na partida.</span>
+                </p>
+            </div>
+            <div class="modal-buttons">
+                <button class="modal-btn modal-btn-cancel" onclick="hideLeaveModal()">Cancelar</button>
+                <button class="modal-btn modal-btn-danger" onclick="confirmLeave()">Sair</button>
+            </div>
         </div>
     </div>
 
     <script>
+        function showInstructions() {
+            document.getElementById('instructionsModal').classList.add('show');
+        }
+        
+        function hideInstructions() {
+            document.getElementById('instructionsModal').classList.remove('show');
+        }
+        
+        function leaveLobby() {
+            document.getElementById('leaveModal').classList.add('show');
+        }
+        
+        function hideLeaveModal() {
+            document.getElementById('leaveModal').classList.remove('show');
+        }
+        
+        function confirmLeave() {
+            // Simula sair do lobby
+            hideLeaveModal();
+            
+            // Animação de saída
+            const card = document.querySelector('.gamer-card');
+            card.style.transform = 'translateY(-20px)';
+            card.style.opacity = '0';
+            
+            setTimeout(() => {
+                // Aqui redirecionaria para a página inicial ou menu
+                alert('Você saiu do lobby!');
+                // window.location.href = '/menu';
+            }, 500);
+        }
+        
         function copyLobbyLink() {
             const button = document.querySelector('.copy-btn');
             const span = document.getElementById('copyText');
@@ -445,6 +758,28 @@
                 }, 3000);
             }
         }
+
+        // Animação do botão copiar link após 2 segundos
+        setTimeout(() => {
+            const copyBtn = document.getElementById('copyBtn');
+            const leaveBtn = document.getElementById('leaveBtn');
+            
+            copyBtn.classList.add('show');
+            leaveBtn.classList.add('hide');
+        }, 2000);
+
+        // Fechar modais clicando fora
+        document.getElementById('instructionsModal').addEventListener('click', function(e) {
+            if (e.target === this) {
+                hideInstructions();
+            }
+        });
+        
+        document.getElementById('leaveModal').addEventListener('click', function(e) {
+            if (e.target === this) {
+                hideLeaveModal();
+            }
+        });
     </script>
-<script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'98779f2aa0267113',t:'MTc1OTI3NjIxOC4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+<script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'988bcf001445f369',t:'MTc1OTQ4Nzg5Mi4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
 </html>
